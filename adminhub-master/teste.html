@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>/* Estilos básicos */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        
+        .client-management {
+            padding: 20px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        /* Estilos para o botão de filtro e seção de filtros */
+        .filter-icon-wrapper {
+            text-align: right;
+        }
+        
+        .filter-icon {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .filter-section {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-input {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Tabela responsiva */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        thead {
+            display: none; /* Esconde o cabeçalho da tabela para celular */
+        }
+        
+        tbody, tr {
+            display: block;
+            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+        }
+        
+        td {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f4f4f4;
+        }
+        
+        td:last-child {
+            border-bottom: none;
+        }
+        
+        /* Adiciona rótulos para os dados */
+        td:before {
+            content: attr(data-label);
+            font-weight: bold;
+            color: #555;
+            flex-basis: 40%;
+        }
+        
+        /* Informações do cliente */
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .client-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        /* Estilos dos botões */
+        .action-button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        
+        .action-button.edit {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .action-button.delete {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .btn {
+            background-color: #007BFF;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        
+        /* Responsividade */
+        @media (min-width: 768px) {
+            thead {
+                display: table-header-group; /* Restaura o cabeçalho para telas maiores */
+            }
+        
+            tr {
+                display: table-row;
+                margin-bottom: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+        
+            td {
+                display: table-cell;
+                border-bottom: 1px solid #ddd;
+            }
+        
+            td:before {
+                content: none; /* Remove os rótulos para telas maiores */
+            }
+        }
+        </style>
+</head>
+<body>
+    <div class="client-management">
+        <h2>Gestão de Clientes Agendados</h2>
+    
+        <!-- Botão para abrir o filtro -->
+        <div class="filter-icon-wrapper" >
+            <button id="filter-icon-button"  class="filter-icon">
+                Filtrar
+            </button>
+    
+            <!-- Filtros ocultos -->
+            <div id="filter-options" class="filter-section hidden">
+                <input type="text" id="search-name" placeholder="Buscar por nome..." class="filter-input">
+                <input type="date" id="search-date" class="filter-input">
+                <select id="search-service" class="filter-input">
+                    <option value="">Todos os serviços</option>
+                    <option value="Corte Clássico">Corte Clássico</option>
+                    <option value="Corte Infantil">Corte Infantil</option>
+                </select>
+                <button id="filter-button" class="btn">Aplicar Filtros</button>
+            </div>
+        </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Serviço</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <div class="client-info">
+                        <img src="Imagens/avatar_masculino_3d-removebg-preview.png" alt="Foto de João Silva" class="client-photo">
+                        <span>João Silva</span>
+                    </div>
+                </td>
+                <td>Corte Clássico</td>
+                <td>2024-11-20</td>
+                <td>14:00</td>
+                <td>
+                    <button class="action-button edit">Editar</button>
+                    <button class="action-button delete">Excluir</button>
+                    <div class="contact-section">
+                        <button id="view-contact" class="btn">Ver Contato</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="client-info">
+                        <img src="Imagens/avatar_feminino_3d-removebg-preview.png" alt="Foto de Maria Oliveira" class="client-photo">
+                        <span>Maria Oliveira</span>
+                    </div>
+                </td>
+                <td>Corte Infantil</td>
+                <td>2024-11-21</td>
+                <td>10:00</td>
+                <td>
+                    <button class="action-button edit">Editar</button>
+                    <button class="action-button delete">Excluir</button>
+                    <div class="contact-section">
+                        <button id="view-contact" class="btn">Ver Contato</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+</div> 
+</body>
+</html>

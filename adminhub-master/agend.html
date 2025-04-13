@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Barbearia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            height: 100vh;
+            position: relative;
+        }
+        .main-container {
+            display: flex;
+            gap: 20px;
+        }
+        .container {
+            width: 320px;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .services-container h1, .schedule-container h1 {
+            font-size: 20px;
+            color: #d1d1d1;
+            margin-bottom: 20px;
+        }
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #333;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .service-item.selected {
+            background-color: #a4e639;
+            color: #000;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #fff;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .calendar-header button {
+            width: 30px;
+            height: 30px;
+            background-color: #333;
+            color: #a4e639;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .calendar div {
+            padding: 10px;
+            background-color: #333;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .calendar .selected {
+            background-color: #a4e639;
+        }
+        .disabled {
+            background-color: #555;
+            pointer-events: none;
+        }
+        .details {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .details p {
+            margin: 5px 0;
+        }
+        .agendar-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #a4e639;
+            border: none;
+            color: #000;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Coluna de Seleção de Serviços -->
+        <div class="container services-container">
+            <h1>SELECIONE UM SERVIÇO</h1>
+            <h3>Cortes de Cabelo</h3>
+            <div class="service-item" onclick="selectService('Corte Clássico', 40)">
+                <span>Corte Clássico</span> <span>R$ 40,00</span>
+            </div>
+            <div class="service-item" onclick="selectService('Corte Infantil', 40)">
+                <span>Corte Infantil</span> <span>R$ 40,00</span>
+            </div>
+            <div class="service-item" onclick="selectService('Corte Degradê', 30)">
+                <span>Corte Degradê</span> <span>R$ 30,00</span>
+            </div>
+
+            <h3>Serviços de Barba e Sobrancelha</h3>
+            <div class="service-item" onclick="selectService('Barba Completa', 20)">
+                <span>Barba Completa</span> <span>R$ 20,00</span>
+            </div>
+            <div class="service-item" onclick="selectService('Barba e Bigode', 25)">
+                <span>Barba e Bigode</span> <span>R$ 25,00</span>
+            </div>
+            <div class="service-item" onclick="selectService('Sobrancelha', 15)">
+                <span>Sobrancelha</span> <span>R$ 15,00</span>
+            </div>
+        </div>
+
+        <!-- Coluna de Agendamento -->
+        <div class="container schedule-container">
+            <h1>FAÇA SEU AGENDAMENTO</h1>
+
+            <!-- Seleção de Barbeiro -->
+            <select id="barber-select" onchange="updateSummary()">
+                <option value="">Selecione o barbeiro</option>
+                <option value="Barbeiro 1">Barbeiro 1</option>
+                <option value="Barbeiro 2">Barbeiro 2</option>
+            </select>
+
+            <!-- Cabeçalho do Calendário -->
+            <div class="calendar-header">
+                <button onclick="prevMonth()">&#9664;</button>
+                <div id="month-year"></div>
+                <button onclick="nextMonth()">&#9654;</button>
+            </div>
+            
+            <div class="calendar" id="calendar-days"></div>
+            
+            
+            
+
+            <!-- Seleção de horário -->
+            <select id="time-select" onchange="updateSummary()">
+                <option value="">Escolha um horário</option>
+                <option value="09:00-09:30">09:00-09:30</option>
+                <option value="10:00-10:30">10:00-10:30</option>
+                <option value="11:00-11:30">11:00-11:30</option>
+                <option value="13:00-13:30">13:00-13:30</option>
+                <option value="14:00-14:30">14:00-14:30</option>
+            </select>
+
+            <!-- Detalhes do Agendamento -->
+            <div class="details">
+                <h2>Detalhes do agendamento:</h2>
+                <p id="service">Serviço: -</p>
+                <p id="selected-date">Data: -</p>
+                <p id="selected-barber">Barbeiro: -</p>
+                <p id="selected-time">Horário: -</p>
+                <p id="price">Preço: R$ 0,00</p>
+            </div>
+
+            <button class="agendar-btn">AGENDAR</button>
+        </div>
+
+    </div>
+
+    <script>
+        const today = new Date();
+        let currentMonth = today.getMonth(); // Mês atual
+        let currentYear = today.getFullYear(); // Ano atual
+        let selectedServices = []; // Array para armazenar serviços selecionados
+        let selectedDate; // Variável para armazenar a data selecionada
+    
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCalendar();
+            updateSummary(); // Atualiza o resumo inicialmente
+        });
+    
+        function updateCalendar() {
+            const daysContainer = document.getElementById('calendar-days');
+            const monthYear = document.getElementById('month-year');
+    
+            daysContainer.innerHTML = ''; // Limpa os dias anteriores
+    
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const startDay = firstDay.getDay(); // Dia da semana em que começa o mês
+    
+            monthYear.innerText = firstDay.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
+    
+            // Adiciona os dias ao calendário
+            for (let i = 0; i < startDay; i++) {
+                const emptyDiv = document.createElement('div');
+                daysContainer.appendChild(emptyDiv);
+            }
+    
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.innerText = day;
+    
+                const currentDate = new Date(currentYear, currentMonth, day);
+                // Verifica se o dia é anterior ao dia atual
+                if (currentDate < today) {
+                    dayDiv.classList.add('disabled'); // Marca como indisponível
+                } else {
+                    dayDiv.onclick = () => {
+                        // Remove a classe 'selected' de todos os dias antes de selecionar um novo
+                        const previouslySelected = daysContainer.querySelector('.selected');
+                        if (previouslySelected) {
+                            previouslySelected.classList.remove('selected');
+                        }
+    
+                        selectedDate = `${day}/${currentMonth + 1}/${currentYear}`;
+                        document.getElementById('selected-date').innerText = `Data: ${selectedDate}`;
+                        dayDiv.classList.add('selected'); // Destaca o dia selecionado
+                        updateSummary(); // Atualiza o resumo ao selecionar a data
+                    };
+                }
+    
+                daysContainer.appendChild(dayDiv);
+            }
+        }
+    
+        function prevMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            updateCalendar();
+        }
+    
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            updateCalendar();
+        }
+    
+        function selectService(serviceName, servicePrice) {
+            const index = selectedServices.findIndex(service => service.name === serviceName);
+            if (index === -1) {
+                selectedServices.push({ name: serviceName, price: servicePrice });
+            } else {
+                selectedServices.splice(index, 1); // Remove se já estiver selecionado
+            }
+    
+            const selectedServiceItems = selectedServices.map(service => `${service.name} (R$ ${service.price.toFixed(2)})`).join(', ');
+            document.getElementById('service').innerText = `Serviço(s): ${selectedServiceItems || '-'}`;
+    
+            const totalPrice = selectedServices.reduce((total, service) => total + service.price, 0);
+            document.getElementById('price').innerText = `Preço: R$ ${totalPrice.toFixed(2)}`;
+        }
+    
+        function updateSummary() {
+            const barber = document.getElementById('barber-select').value;
+            const time = document.getElementById('time-select').value;
+            document.getElementById('selected-barber').innerText = `Barbeiro: ${barber}`;
+            document.getElementById('selected-time').innerText = `Horário: ${time}`;
+        }
+    </script>
+    
+<style>
+    .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 colunas para os dias da semana */
+}
+
+.calendar div {
+    padding: 10px;
+    text-align: center;
+    
+    cursor: pointer;
+}
+
+.calendar div.disabled {
+    background-color: #ffffff49; /* Cor de fundo para dias indisponíveis */
+    color: #ccc; /* Cor do texto para dias indisponíveis */
+    cursor: not-allowed; /* Cursor de não permitido */
+}
+
+.calendar div.selected {
+    background-color: #007bff; /* Cor para o dia selecionado */
+    color: white; /* Cor do texto para o dia selecionado */
+}
+
+</style>    
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeAgend Barber Shop - Serviços</title>
+    
+    <link rel="stylesheet" href="agendamento.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="Imagens/SAVE_20241028_185834.jpg" alt="Logo TimeAgend">
+        <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button> <!-- Botão para alternar o menu -->
+        <nav class="menu-principal">
+            <a href="index.html">Início</a>
+            <a href="agendamento.html" class="selected">Agenda</a>
+            <a href="planos.html">Planos</a>
+            <a href="perfil.html">Perfil</a> <!-- Classe "selected" aplicada ao Perfil -->
+            <a href="#" onclick="openContactModal()">Contato</a>
+        </nav>
+
+        <script src="menu.js"></script>
+    </header>
+
+    
+      <!-- Modal de Contato -->
+      <div class="modal" id="contactModal">
+        <div class="modal-content-1">
+            <span class="close" onclick="closeContactModal()">&times;</span>
+            
+            <h3 class="fale-conosco">Fale <span class="conosco">Conosco</span></h3>
+            <div id="contato" class="contato-container">
+                <form class="form-email" action="https://api.staticforms.xyz/submit" method="POST">
+                    <label for="nome">Nome</label>
+                    <input class="email" type="text" name="nome" id="nome" required />
+                    <label for="email">E-mail</label>
+                    <input class="email" type="email" name="email" id="email" required />
+                    <label for="mensagem">Mensagem</label>
+                    <textarea name="mensagem" id="mensagem" required></textarea>
+                    <button type="submit" data-button>Enviar</button>
+                    <input type="hidden" name="accessKey" value="8ba03ab4-de23-47ce-a1d5-c4c56cf1c014">
+                    <input type="hidden" name="redirectTo" value="file:///C:/Users/marco/OneDrive/Documentos/Meus%20projetos/Projeto%201/Agora%20vai/index.html">
+                </form>
+            </div>
+            <div class="success-message"></div>
+        </div>
+    </div>
+
+    <script>
+         // Funções para abrir e fechar o modal de contato
+         function openContactModal() {
+            document.getElementById('contactModal').style.display = 'block';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // Adicionando um evento para fechar o modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) {
+                closeContactModal();
+            }
+        }
+        
+    </script>
+   
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1><span class="span">SELECIONE UM</span> SERVIÇO</h1>
+        <div style="margin: 10px auto; width: 140%; transform: translateX(-15%); height: 2px; background: linear-gradient( rgba(255, 255, 255, 0.414), rgba(255, 255, 255, 0));"></div>
+
+
+
+
+
+        <div class="services-container">
+            <h3>CORTES</h3>
+            <div class="service-item" onclick="toggleService('Corte Clássico', 40, this)"><span>Corte Clássico</span><span>R$ 40,00</span></div>
+            <div class="service-item" onclick="toggleService('Corte Infantil', 40, this)"><span>Corte Infantil</span><span>R$ 40,00</span></div>
+            <div class="service-item" onclick="toggleService('Corte Degradê', 30, this)"><span>Corte Degradê</span><span>R$ 30,00</span></div>
+
+            <h3>BARBA</h3>
+            <div class="service-item" onclick="toggleService('Barba e Bigode', 25, this)"><span>Barba e Bigode</span><span>R$ 25,00</span></div>
+            <div class="service-item" onclick="toggleService('Barba Completa', 20, this)"><span>Barba Completa</span><span>R$ 20,00</span></div>
+
+            <h3>OUTROS</h3>
+            <div class="service-item" onclick="toggleService('Sobrancelha', 15, this)"><span>Sobrancelha</span><span>R$ 15,00</span></div>
+            <div class="service-item" onclick="toggleService('Máquina', 32, this)"><span>Máquina</span><span>R$ 32,00</span></div>
+        </div>
+
+        
+       
+
+        <div class="barbers-container">
+            <h2>BARBEIROS</h2>
+            <div class="barber-grid">
+                <div class="barber-card">
+                    <img src="Imagens/image (7).png" alt="Barbeiro 1">
+                    <p>Barbeiro 1</p>
+                </div>
+                <div class="barber-card">
+                    <img src="Imagens/image (8).png" alt="Barbeiro 2">
+                    <p>Barbeiro 2</p>
+                </div>
+                <div class="barber-card">
+                    <img src="Imagens/image (9).png" alt="Barbeiro 3">
+                    <p>Barbeiro 3</p>
+                </div>
+                <div class="barber-card">
+                    <img src="Imagens/image (10).png" alt="Barbeiro 4">
+                    <p>Barbeiro 4</p>
+                </div>
+                <div class="barber-card">
+                    <img src="Imagens/image (11).png" alt="Barbeiro 5">
+                    <p>Barbeiro 5</p>
+                </div>
+                <div class="barber-card">
+                    <img src="Imagens/image (12).png" alt="Barbeiro 6">
+                    <p>Barbeiro 6</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="agendar-btn" onclick="openModal()">AGENDAR</button>
+
+        <!-- Modal -->
+        <div class="modal" id="myModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h1>FAÇA SEU AGENDAMENTO</h1>
+
+                <!-- Seleção de Barbeiro -->
+                <select id="barber-select" onchange="updateBarber(this.value)">
+                    <option value="">Selecione o barbeiro</option>
+                    <option value="Barbeiro 1">Barbeiro 1</option>
+                    <option value="Barbeiro 2">Barbeiro 2</option>
+                    <option value="Barbeiro 3">Barbeiro 3</option>
+                    <option value="Barbeiro 4">Barbeiro 4</option>
+                    <option value="Barbeiro 5">Barbeiro 5</option>
+                    <option value="Barbeiro 6">Barbeiro 6</option>
+                </select>
+
+                <!-- Cabeçalho do Calendário -->
+                <div class="calendar-header">
+                    <button onclick="prevMonth()">&#9664;</button>
+                    <div id="month-year"></div>
+                    <button onclick="nextMonth()">&#9654;</button>
+                </div>
+
+                <div class="calendar" id="calendar-days"></div>
+
+                <!-- Seleção de horário -->
+                <select id="time-select" onchange="updateTime(this.value)">
+                    <option value="">Escolha um horário</option>
+                    <option value="09:00-09:30">09:00-09:30</option>
+                    <option value="10:00-10:30">10:00-10:30</option>
+                    <option value="11:00-11:30">11:00-11:30</option>
+                    <option value="13:00-13:30">13:00-13:30</option>
+                    <option value="14:00-14:30">14:00-14:30</option>
+                </select>
+
+                <!-- Detalhes do Agendamento -->
+                <div class="details">
+                    <h2>Detalhes do agendamento:</h2>
+                    <p id="service">Serviço: -</p>
+                    <p id="selected-date">Data: -</p>
+                    <p id="selected-barber">Barbeiro: -</p>
+                    <p id="selected-time">Horário: -</p>
+                    <p id="price">Preço: R$ 0,00</p>
+                </div>
+
+                <button class="agendar-btn" onclick="scheduleAppointment()">AGENDAR</button>
+            </div>
+        </div>
+    </div>
+    
+<script> 
+    let selectedServices = [];
+    let selectedBarber = null;
+    let selectedDate = null;
+    let selectedTime = null;
+
+    function toggleService(serviceName, servicePrice, element) {
+        const index = selectedServices.findIndex(service => service.name === serviceName);
+        if (index === -1) {
+            selectedServices.push({ name: serviceName, price: servicePrice });
+            element.classList.add('selected');
+        } else {
+            selectedServices.splice(index, 1);
+            element.classList.remove('selected');
+        }
+        updateSummary();
+    }
+
+    function updateBarber(barberName) {
+        selectedBarber = barberName;
+        updateSummary();
+    }
+
+    function updateTime(time) {
+        selectedTime = time;
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const serviceElement = document.getElementById('service');
+        const selectedBarberElement = document.getElementById('selected-barber');
+        const selectedDateElement = document.getElementById('selected-date');
+        const selectedTimeElement = document.getElementById('selected-time');
+        const priceElement = document.getElementById('price');
+
+        let serviceName = '';
+        let barberName = '';
+        let date = '';
+        let time = '';
+        let price = 0;
+
+        if (selectedServices.length > 0) {
+            serviceName = selectedServices.map(service => service.name).join(', ');
+            price = selectedServices.reduce((acc, service) => acc + service.price, 0);
+        }
+
+        if (selectedBarber) {
+            barberName = selectedBarber;
+        }
+
+        if (selectedDate) {
+            date = selectedDate.toLocaleDateString('pt-BR');
+        }
+
+        if (selectedTime) {
+            time = selectedTime;
+        }
+
+        serviceElement.innerText = `Serviço: ${serviceName}`;
+        selectedBarberElement.innerText = `Barbeiro: ${barberName}`;
+        selectedDateElement.innerText = `Data: ${date}`;
+        selectedTimeElement.innerText = `Horário: ${time}`;
+        priceElement.innerText = `Preço: R$ ${price.toFixed(2)}`;
+    }
+
+    function scheduleAppointment() {
+        // Implementar lógica de agendamento aqui
+        alert('Agendamento realizado com sucesso!');
+    }
+
+    // Função para gerar o calendário
+    function generateCalendar() {
+        const calendarDays = document.getElementById('calendar-days');
+        const currentDate = new Date();
+        const month = currentDate.getMonth();
+        const year = currentDate.getFullYear();
+
+        // Limpar o calendário anterior
+        calendarDays.innerHTML = '';
+
+        // Criar os dias da semana
+        const weekDays = ['D', 'S', 'T', 'Q', 'Q ', 'S', 'S '];
+        for (let i = 0; i < 7; i++) {
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            dayElement.innerText = weekDays[i];
+            calendarDays.appendChild(dayElement);
+        }
+
+        // Criar os dias do mês
+        const daysInMonth = getDaysInMonth(month, year);
+        for (let i = 1; i <= daysInMonth; i++) {
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            dayElement.innerText = i;
+            if (i < currentDate.getDate()) {
+                dayElement.className += ' disabled';
+            }
+            dayElement.onclick = function() {
+                if (selectedDate) {
+                    document.querySelector(`.calendar div.selected`).classList.remove('selected');
+                }
+                selectedDate = new Date(year, month, i);
+                updateSummary();
+                dayElement.classList.add('selected');
+            };
+            calendarDays.appendChild(dayElement);
+        }
+
+        // Atualizar o cabeçalho do calendário
+        document.getElementById('month-year').innerText = `${getMonthName(month)} ${year}`;
+    }
+
+    // Função para obter o número de dias em um mês
+    function getDaysInMonth(month, year) {
+        return new Date(year, month + 1, 0).getDate();
+    }
+
+    // Função para obter o nome do mês
+    function getMonthName(month) {
+        const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        return monthNames[month];
+    }
+
+    // Função para ir para o mês anterior
+    function prevMonth() {
+        const currentDate = new Date();
+        const month = currentDate.getMonth();
+        const year = currentDate.getFullYear();
+
+        if (month === 0) {
+            year -= 1;
+            month = 11;
+        } else {
+            month -= 1;
+        }
+
+        generateCalendar();
+    }
+
+    // Função para ir para o mês seguinte
+    function nextMonth() {
+        const currentDate = new Date();
+        const month = currentDate.getMonth();
+        const year = currentDate.getFullYear();
+
+        if (month === 11) {
+            year += 1;
+            month = 0;
+        } else {
+            month += 1;
+        }
+
+        generateCalendar();
+    }
+
+    // Função para abrir o modal
+    function openModal() {
+        document.getElementById('myModal').style.display = 'block';
+    }
+
+    
+    function closeModal() {
+        document.getElementById('myModal').style.display = 'none';
+    }
+
+   
+    generateCalendar();
+
+    function scheduleAppointment() {
+        
+        const selectedService = document.getElementById('service').textContent.replace('Serviço: ', '').trim();
+        const selectedBarber = document.getElementById('selected-barber').textContent.replace('Barbeiro: ', '').trim();
+        const selectedDate = document.getElementById('selected-date').textContent.replace('Data: ', '').trim();
+        const selectedTime = document.getElementById('selected-time').textContent.replace('Horário: ', '').trim();
+    
+        
+        if (!selectedService || selectedService === '-') {
+            alert('Selecione um serviço!');
+            return;
+        }
+        if (!selectedBarber || selectedBarber === '-') {
+            alert('Selecione um barbeiro!');
+            return;
+        }
+        if (!selectedDate || selectedDate === '-') {
+            alert('Selecione uma data!');
+            return;
+        }
+        if (!selectedTime || selectedTime === '-') {
+            alert('Selecione um horário!');
+            return;
+        }
+    
+        // Construindo o objeto agendamentoData
+        const agendamentoData = {
+            servicos: [selectedService], 
+            barbeiro: selectedBarber,
+            data: selectedDate,
+            hora: selectedTime,
+        };
+    
+        
+        fetch('agend.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(agendamentoData),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    closeModal(); // Fecha o modal ao sucesso
+                } else {
+                    alert('Erro: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao agendar:', error);
+                alert('Erro inesperado. Verifique o console.');
+            });
+    }
+    
+    
+
+    </script>
+
+
+   
+    
+</body>
+</html>
